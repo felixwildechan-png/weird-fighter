@@ -9,6 +9,7 @@
 #include "sf33rd/Source/Game/engine/plcnt.h"
 #include "sf33rd/Source/Game/engine/pow_data.h"
 #include "sf33rd/Source/Game/engine/workuser.h"
+#include "weird/weird.h"
 
 void cal_damage_vitality(PLW* as, PLW* ds) {
     u16 xx = as->wu.att.pow;
@@ -30,6 +31,8 @@ void cal_damage_vitality(PLW* as, PLW* ds) {
     if (ds->wu.work_id == 1) {
         ds->wu.dm_vital = (ds->wu.dm_vital * ds->def_plus) / 8;
     }
+
+    ds->wu.dm_vital = Weird_AdjustDamage(&ds->wu, ds->wu.dm_vital);
 }
 
 void cal_damage_vitality_eff(WORK_Other* as, PLW* ds) {
@@ -52,6 +55,8 @@ void cal_damage_vitality_eff(WORK_Other* as, PLW* ds) {
     if (ds->wu.work_id == 1) {
         ds->wu.dm_vital = (ds->wu.dm_vital * ds->def_plus) / 8;
     }
+
+    ds->wu.dm_vital = Weird_AdjustDamage(&ds->wu, ds->wu.dm_vital);
 }
 
 void Additinal_Score_DM(WORK_Other* wk, u16 ix) {

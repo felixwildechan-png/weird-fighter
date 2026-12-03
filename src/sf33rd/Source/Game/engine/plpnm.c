@@ -19,6 +19,7 @@
 #include "sf33rd/Source/Game/engine/workuser.h"
 #include "sf33rd/Source/Game/io/pulpul.h"
 #include "arcade/arcade_balance.h"
+#include "weird/weird.h"
 
 void Player_normal(PLW* wk);
 void setup_normal_process_flags(PLW* wk);
@@ -588,6 +589,7 @@ void Normal_18000(PLW* wk) { // 🟢
         wk->wu.routine_no[3]++;
         set_char_move_init(&wk->wu, 0, jpdat_tbl[wk->wu.routine_no[2] - 18][0]);
         setup_mvxy_data(&wk->wu, jpdat_tbl[wk->wu.routine_no[2] - 18][1]);
+        Weird_AdjustJump(&wk->wu);
         add_mvxy_speed(&wk->wu);
         wk->air_jump_ok_time = 4;
         wk->bs2_on_car = 0;
@@ -614,6 +616,7 @@ void Normal_18000_init_unit(PLW* wk, u8 ps) { // 🟢
 
     set_char_move_init(&wk->wu, 0, jpdat_tbl[ps][0]);
     setup_mvxy_data(&wk->wu, jpdat_tbl[ps][1]);
+    Weird_AdjustJump(&wk->wu);
     add_mvxy_speed(&wk->wu);
 }
 
@@ -1107,6 +1110,7 @@ void Normal_53000(PLW* wk) { // 🟢
             set_char_move_init(&wk->wu, 0, jpdat_tbl[wk->wu.routine_no[2] - 18][0]);
             char_move_z(&wk->wu);
             setup_mvxy_data(&wk->wu, jpdat_tbl[wk->wu.routine_no[2] - 18][1]);
+            Weird_AdjustJump(&wk->wu);
             wk->wu.mvxy.a[0].real.h = ((wk->wu.mvxy.a[0].real.h * 3) << 1) / 10;
             wk->wu.mvxy.a[1].real.h = (wk->wu.mvxy.a[1].real.h << 3) / 10;
             add_mvxy_speed(&wk->wu);

@@ -35,6 +35,8 @@ static const ConfigEntry default_entries[] = {
     { .key = CFG_KEY_SCANLINES, .type = CFG_INT, .value.i = 0 },
     { .key = CFG_DRAW_PLAYERS_ABOVE_HUD, .type = CFG_BOOL, .value.b = false },
     { .key = CFG_ARCADE_BALANCE, .type = CFG_BOOL, .value.b = false },
+    { .key = CFG_WEIRD_LOW_GRAVITY, .type = CFG_BOOL, .value.b = false },
+    { .key = CFG_WEIRD_DOUBLE_DAMAGE, .type = CFG_BOOL, .value.b = false },
 };
 
 static ConfigEntry entries[CONFIG_ENTRIES_MAX] = { 0 };

@@ -59,3 +59,12 @@ Enables arcade balance instead of PS2 balance.
 
 > [!WARNING]
 > Arcade balance is a work-in-progress. Expect bugs, crashes and instability when enabling this feature.
+
+
+### `weird-low-gravity`
+
+Makes jumps higher and longer. Off by default.
+
+### `weird-double-damage`
+
+Doubles the damage players take. Off by default.

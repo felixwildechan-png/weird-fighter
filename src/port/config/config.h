@@ -10,6 +10,8 @@
 #define CFG_KEY_SCANLINES "scanlines"
 #define CFG_DRAW_PLAYERS_ABOVE_HUD "draw-players-above-hud"
 #define CFG_ARCADE_BALANCE "arcade-balance"
+#define CFG_WEIRD_LOW_GRAVITY "weird-low-gravity"
+#define CFG_WEIRD_DOUBLE_DAMAGE "weird-double-damage"
 
 /// Initialize config system
 void Config_Init();
